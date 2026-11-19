@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+    
+    <div class="Dashboard">
+        <div class="title">
+            <h3>Dasboard</h3>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="allitems">
+            <h5>Total items</h5>
+            <p>{{items_count}}</p>
+
+        </div>
+
+        <div class="allitems">
+            <h5>Lost items</h5>
+            <p>{{lost_count}}</p>
+        </div>
+
+        <div class="allitems">
+            <h5>Found items</h5>
+            <p>{{found_count}}</p>
+        </div>
+
+        
+
+        <div class="allitems">
+            <h5>MyClaims</h5>
+            <p>{{claims_count}}</p>
+        </div>
+    </div>
+
+    <!-- <div class="category">
+        <div class="category-card">
+            <h4>Lost by Category</h4>
+        </div>
+
+        <div class="category-card">
+            <h4>Found by Category</h4>
+        </div>
+    </div> -->
+
+    <div>
+        <div class="card-name">
+                <h3>Lost items</h3>
+        </div>
+        <div class="lost-card">
+            {% if losts_msg %}
+            <p>{{losts_msg}}</p>
+            {%endif%}
+            {% for lost in losts %}
+            <div class="cards">
+                <span class="status">{{lost.status}}</span>
+                <p><strong>name:</strong> {{lost.name}}</p>
+                <p><strong>description: </strong> {{lost.description}}</p>
+                <p><strong>Category: </strong> {{lost.Category}}</p>
+                <p><strong>location: </strong> {{lost.location}}</p>
+                <p><strong>date:</strong>  {{lost.date}}</p>
+            </div>
+            {% endfor%}
+        
+        </div>
+
+        <div class="card-name">
+                <h3>Found items</h3>
+        </div>
+        <div class="lost-card">
+            {% if found_msg %}
+            <p><strong>{{found_msg}}</strong> </p>
+            {% endif %}
+            {% for found in founds %}
+             <div class="cards">
+                <span class="status">{{found.status}}</span>
+                <p><strong>Name:</strong> {{found.name}}</p>
+                <p><strong>description:</strong>  {{found.description}}</p>
+                <p><strong>Category: </strong> {{found.Category}}</p>
+                <p><strong>location: </strong> {{found.location}}</p>
+                <p><strong>date:</strong>  {{found.date}}</p>
+            </div>
+            {% endfor %}
+            
+        </div>
+
+
+
+    </div>
+{% endblock %}
+    

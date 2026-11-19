@@ -1,0 +1,83 @@
+
+
+
+{% extends 'base.html' %}
+{% load static %}
+{% block extra_css%}
+<link rel="stylesheet" href="{% static 'css/report.css' %}">
+{%endblock%}
+
+{% block content %}
+    
+    <div class="container">
+        <div class="form-card">
+
+            <h1>Report an item</h1>
+            <br>
+            <p>help the campus community by reporting lost or found items</p>
+                <br>
+
+            <form action="{%url 'reporturl'%}" method="POST">
+                {%csrf_token%}
+                <div class="row1">
+                    <div class="form">
+                       <input type="radio" name="status" value="LOST" required>
+                       <label for="">LOST ITEM</label>
+
+                    </div>
+                    <div class="form">
+                       <input type="radio" name="status" value="FOUND">
+                       <label for="">FOUND ITEM</label>
+
+                    </div>
+                    
+
+                </div>
+                <label for="">Title*</label>
+                <input
+                    type="text"
+                    placeholder="e.g., Blue AirPods Pro Case" name="name"
+                    required>
+                <br>
+                <label for="">Description</label>
+                <textarea name="description" id=""
+                    placeholder="Describe the item in detail..." ></textarea> 
+                
+                <br>
+                <div class="row">
+                    <div class="form-group">
+                    <label for="">Category*</label>
+                    <select name="category" id="category" required>
+                        <option value="">Select Category</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Clothing">Clothing</option>
+                        <option value="Food">Food</option>
+                        <option value="Books">Books</option>
+                        <option value="Others">Others</option>
+                    </select>
+
+                    </div>
+                    <br>
+                    <div class="form-group">
+                    <label for="">Location</label>
+                    <select name="location" id="location" required>
+                        <option value="">Select Locaion</option>
+                        <option value="Library">Library</option>
+                        <option value="Cafeteria">Cafeteria</option>
+                        <option value="Auditorium">Auditorium</option>
+                        <option value="Sports Ground">Sports Ground</option>
+                        <option value="Others">Others</option>
+                    </select>
+                    </div>
+                </div>
+                <br>
+                <label for="">Date</label>
+                <input type="date" name="date" id="date" required>
+                <br>
+                <button type="submit">Post item</button>
+            </form>
+
+        </div>
+
+    </div>
+{% endblock %}

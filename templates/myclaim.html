@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% load static%}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/myclaim.css' %}">
+{% endblock%}
+
+{% block content %}
+<div>
+        <div class="card-name">
+                <h3>claimed items</h3>
+        </div>
+        <div class="lost-card">
+            {% for i in items %}
+            <div class="cards">
+                <span class="status"> Claim </span>
+                <p><strong>Title: </strong>{{i.item.name}} </p>
+                <p><strong>Category:</strong> {{i.item.Category}}</p>
+                <p><strong>Description:</strong> {{i.item.description}}</p>
+                <p><strong>Location:</strong> {{i.item.location}}</p>
+                <p><strong>Date: </strong>{{i.date}}</p>
+            </div>
+            {% endfor %}
+        </div>
+</div>
+{% endblock %}

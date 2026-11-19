@@ -1,0 +1,44 @@
+.container{
+    display: flex;
+    flex-wrap: wrap;
+    width: 80vw;
+    min-width: 20vw ;
+    align-items: center;
+    gap: 30px;
+    border: 2px;
+    border-radius: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding:20px;
+    margin:1em 10em;
+    margin-bottom: 5em;
+}
+
+        .form {
+            position: relative;
+            width: 17vw;
+            padding: 15px;
+            gap: 10px;
+            margin: 10px;
+            border: 1px ;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+        }
+
+        .form button {
+            width: 100%;
+            background-color: aquamarine;
+            color: black;
+
+        }
+
+        .status {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #28a745;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+        }

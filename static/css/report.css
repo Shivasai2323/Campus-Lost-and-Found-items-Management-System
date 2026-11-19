@@ -1,0 +1,81 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+        .container{
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+        .form-card {
+            width: 100%;
+            max-width: 650px;
+            background: white;
+            border: 1px solid #e0e0e0; 
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+        }
+        label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 9px;
+            font-weight: 500;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 9px;
+            outline: none;
+            font-size: 13px;
+            background: white;
+        }
+        textarea {
+    height: 105px;
+    resize: vertical;
+}
+.row {
+    display: flex;
+    gap: 15px;
+}
+
+.row .form-group {
+    flex: 1;
+}
+.row1{
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    gap: 5vw;
+    margin :10px;
+}
+.form {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.form input[type="checkbox"] {
+    margin: 0;
+    vertical-align: middle;
+}
+
+.form label {
+    margin: 0;
+    line-height: 1;
+}
+
+button[type='submit']{
+    margin: 10px;
+    align-items: center;
+    background-color: aqua;
+    color:black;
+
+    font-size: medium;
+    width: 100%;
+}
