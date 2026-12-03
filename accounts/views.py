@@ -21,7 +21,7 @@ def register(request):
         
         
         if not User.objects.filter(email=email).exists():
-            print('abc')
+            
             User.objects.create_user(
                 username=name,
                 email=email,
@@ -41,7 +41,7 @@ def login_view(request):
         data1=request.POST.dict()
         email=request.POST.get('email','').strip()
         password=request.POST.get('password','').strip()
-        print(data1)          
+                
         if User.objects.filter(email=email).exists():
             user_obj=User.objects.get(email=email)
             user=authenticate(request,
@@ -50,10 +50,10 @@ def login_view(request):
             
             if user is not None:
                 login(request, user)
-                print("Login successful")
+                
                 return redirect('homeurl')
             else:
-                print("Invalid  password")
+                
                 msg='invalid password'
 
         else:

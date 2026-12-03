@@ -79,13 +79,9 @@ WSGI_APPLICATION = 'project1.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME':'lost_found',
-        'USER':'root',
-        'PASSWORD':'Sqlmy7301#',
-        'HOST':'localhost',
-        'PORT':'3306',
-
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
+        
     }
 }
 AUTH_USER_MODEL='accounts.User'
